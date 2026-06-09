@@ -1,0 +1,150 @@
+.app-shell {
+  min-height: 100vh;
+  background: hsl(220, 6%, 91%);
+}
+
+.app-body {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - 72px);
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+  overflow-x: hidden;
+}
+
+.app-body > :first-child {
+  flex: 0 0 250px;
+}
+
+.goals-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.goals-chart-card {
+  background: #ffffff;
+  border: 2px solid #111827;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 6px 6px 0 #111827;
+  min-width: 0;
+}
+
+.goals-chart-title {
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.goals-chart-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.goals-chart-wrap--donut,
+.goals-chart-wrap--dot {
+  height: 260px;
+}
+
+@media (max-width: 991.98px) {
+  .app-body {
+    flex-direction: column;
+  }
+
+  .app-body > :first-child {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .app-main {
+    padding: 16px;
+  }
+
+  .goals-chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .goals-chart-card {
+    padding: 16px;
+  }
+
+  .goals-chart-wrap--donut,
+  .goals-chart-wrap--dot {
+    height: 220px;
+  }
+}
+
+
+
+
+.register-card {
+  width: 450px;
+  margin: 50px auto;
+  border-radius: 30px;
+}
+
+.register-card h1 {
+  font-size: 28px;
+  color: #4e7397;
+  font-weight: bold;
+}
+
+.register-card .form-control {
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.register-card .form-control:focus {
+  box-shadow: 0 0 8px rgba(25, 135, 84, 0.4);
+  border-color: #198754;
+}
+
+.register-card button {
+  border-radius: 18px;
+  font-size: 18px;
+  padding: 10px;
+}
+
+
+
+
+.social-icons {
+  border-radius:'20px';
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.icon {
+  font-size: 35px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.icon:hover {
+  transform: scale(1.2);
+}
+
+.facebook {
+  color: #1877f2;
+}
+
+.google {
+  color: #db4437;
+}
+
+.instagram {
+  color: #e4405f;
+}
+
+.twitter {
+  color: #1da1f2;
+}
