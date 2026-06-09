@@ -10,7 +10,7 @@ const Newnavbar = () => {
   const navigate= useNavigate();
 
   const Handlevents=()=>{
-    navigate('/events')
+    navigate('/events') 
 
 
   }

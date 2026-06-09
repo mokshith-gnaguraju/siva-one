@@ -12,7 +12,7 @@ function App() {
   return (
     <div className="app-shell">
       <Newnavbar />
-      <div className="app-body">
+      <div className="app-body"> 
         <Sidebar />
         <main className="app-main">
           <Menu />

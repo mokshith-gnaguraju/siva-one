@@ -8,7 +8,7 @@ const dashboardCards = [
     { value: "389", label: "Orders", icon: FaTasks },
     { value: "56", label: "Pending Tasks", icon: FaChartLine },
     { value: "92%", label: "Conversion Rate", icon: FaEnvelope },
-    { value: "18", label: "New Messages", icon: FaCalendarAlt },
+    { value: "18", label: "New Messages", icon: FaCalendarAlt }, 
 ];
 
 function Menu() {

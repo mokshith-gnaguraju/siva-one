@@ -2,7 +2,7 @@ import React from "react";
 import { Nav } from "react-bootstrap";
 import { House, Person, Gear, BarChart } from "react-bootstrap-icons";
 import { useNavigate, useLocation } from "react-router-dom";
-
+ 
 const Sidebar = () => {
   const navigate = useNavigate();
   const location = useLocation();

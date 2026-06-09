@@ -5,7 +5,7 @@ import {
   CategoryScale,
   LinearScale,
   RadialLinearScale,
-  PointElement,
+  PointElement, 
   Tooltip,
   Legend,
 } from "chart.js";

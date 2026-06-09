@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import { Button, Card } from 'react-bootstrap';
 import { FaEye, FaEyeSlash, FaFacebook, FaGoogle, FaInstagram, FaTwitter } from 'react-icons/fa';
+import Toastify from "toastify";
+import 'toastify/dist/toastify.css';
 
 const Events = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const [regForm, setRegForm] = useState({ firstName: '', fullName: '', contact: '', dob: '', terms: false });
+  const [regForm, setRegForm] = useState({ firstName: '', fullName: '', contact: '', dob: '', terms: false, remember: false });
   const [loginForm, setLoginForm] = useState({ username: '', password: '', remember: false });
   const [regErrors, setRegErrors] = useState({});
-  const [loginErrors, setLoginErrors] = useState({});
+  const [loginErrors, setLoginErrors] = useState({}); 
 
   const validateReg = () => {
     const errors = {};
@@ -31,7 +33,9 @@ const Events = () => {
     const errors = validateReg();
     if (Object.keys(errors).length) { setRegErrors(errors); return; }
     setRegErrors({});
-    alert('Registered successfully!');
+    Toastify.setOption('position', 'top-right');
+    Toastify.success('Registration Successful', 'You have been registered successfully');
+    setRegForm({ firstName: '', fullName: '', contact: '', dob: '', terms: false, remember: false });
   };
 
   const handleLoginSubmit = () => {
@@ -39,6 +43,7 @@ const Events = () => {
     if (Object.keys(errors).length) { setLoginErrors(errors); return; }
     setLoginErrors({});
     alert('Logged in successfully!');
+    setLoginForm({ username: '', password: '', remember: false });
   };
 
   return (
@@ -90,7 +95,7 @@ const Events = () => {
             {regErrors.dob && <small className="text-danger mb-2 d-block">{regErrors.dob}</small>}
 
             <div className="mb-1">
-              <input type="radio" id="termsRadio"
+              <input type="checkbox" id="termsRadio"
                 checked={regForm.terms}
                 onChange={e => setRegForm({ ...regForm, terms: e.target.checked })} />
               <label htmlFor="termsRadio" className="ms-2">Accept Terms & Conditions</label>
@@ -98,7 +103,9 @@ const Events = () => {
             {regErrors.terms && <small className="text-danger mb-2 d-block">{regErrors.terms}</small>}
 
             <div className="mb-3">
-              <input type="checkbox" id="rememberReg" />
+              <input type="checkbox" id="rememberReg"
+                checked={regForm.remember}
+                onChange={e => setRegForm({ ...regForm, remember: e.target.checked })} />
               <label htmlFor="rememberReg" className="ms-2">Remember Me</label>
             </div>
 
