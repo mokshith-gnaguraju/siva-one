@@ -6,7 +6,6 @@ import Newnavbar from "./Components/Newnavbar";
 import Sidebar from "./Components/Side";
 import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 import Fetch from "./Components/Fetch";
-
 function App() {
  
   return (
@@ -20,7 +19,7 @@ function App() {
         </main>
       <Outlet/>
       </div>
-      <Fetch/>
+  <Fetch/>
     
     </div>
   );

@@ -7,6 +7,8 @@ const Sidebar = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
+ 
+
   const links = [
     { path: "/", icon: House, label: "Dashboard" },
     { path: "/users", icon: Person, label: "Users" },
@@ -21,9 +23,9 @@ const Sidebar = () => {
         {links.map(({ path, icon: Icon, label }) => (
           <Nav.Link
             key={path}
-            onClick={() => navigate(path)}
+            onClick={( ) => navigate(path)}
             style={{
-              color: location.pathname === path ? "#ffffff" : "#111827",
+              color: location.pathname === path ? "#111827" : "#111827",
               fontWeight: location.pathname === path ? "bold" : "normal",
               cursor: "pointer",
             }}

@@ -1,43 +1,71 @@
+// UserChart.js
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+} from "chart.js";
+import { Bar } from "react-chartjs-2";
 
-function Fetch() {
-    const [users, setUsers] = useState([]);
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend
+);
 
-    useEffect(() => {
-        axios
-            .get("https://jsonplaceholder.typicode.com/users")
-            .then((response) => setUsers(response.data))
-            .catch((error) => console.log(error));
-    }, []);
+function UserChart() {
+  const [chartData, setChartData] = useState({
+    labels: [],
+    datasets: [],
+  });
 
-    return (
-        <div className="container mt-4">
-            <h2 style={{color:'red'}} className="mb-3">Users List</h2>
-            <table className="table table-bordered table-striped">
-                <thead style={{backgroundColor:'green'}} >
-                    <tr style={{backgroundColor:'green'}} >
-                        <th style={{backgroundColor:'green'}}>Sno</th>
-                        <th style={{backgroundColor:'red'}}>Name</th>
-                        <th style={{backgroundColor:'orange'}}>Username</th>
-                        <th style={{backgroundColor:'#000',color:'white'}}>Email</th>
-                        <th style={{backgroundColor:'#b91515'}}>City</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {users.map((user) => (
-                        <tr key={user.id}>
-                            <td style={{backgroundColor:'blue'}}>{user.id}</td>
-                            <td style={{backgroundColor:'white'}}>{user.name}</td>
-                            <td style={{backgroundColor:'orange'}}>{user.username}</td>
-                            <td style={{backgroundColor:'pink'}}>{user.email}</td>
-                            <td style={{backgroundColor:'blue'}}>{user.address.city}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-        </div>
-    );
+  useEffect(() => {
+    axios
+      .get("https://jsonplaceholder.typicode.com/users")
+      .then((response) => {
+        const users = response.data;
+
+        const labels = users.map((user) => user.name);
+        const ids = users.map((user) => user.id);
+
+        setChartData({
+          labels,
+          datasets: [
+            {
+              label: "User IDs",
+              data: ids,
+              backgroundColor: "rgba(75,192,192,0.6)",
+            },
+          ],
+        });
+      })
+      .catch((error) => {
+        console.error("Error fetching data:", error);
+      });
+  }, []);
+
+  return (
+    <div
+      style={{
+        width: "1000px",
+        margin: "auto",
+        backgroundColor: "pink",
+        borderRadius: "15px",
+        padding: "20px",
+      }}
+    >
+      <h2>User Charts</h2>
+      <Bar data={chartData} />
+    </div>
+  );
 }
 
-export default Fetch;
+export default UserChart;
