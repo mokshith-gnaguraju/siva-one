@@ -1,72 +1,68 @@
-import React from "react";
-import { Navbar, Nav, Container, NavDropdown, Card, Row, Col } from "react-bootstrap";
-import { FaCalendarAlt, FaUsers, FaShoppingCart, FaTasks, FaChartLine, FaEnvelope } from "react-icons/fa";
+import React, { useState } from "react";
+import { Row, Col } from "react-bootstrap";
+import { FaCalendarAlt, FaUsers, FaShoppingCart, FaTasks, FaChartLine, FaEnvelope, FaHome } from "react-icons/fa";
 
 const dashboardCards = [
-    { value: "7089", label: "New Leads", icon: FaUsers },
-    { value: "1245", label: "Active Users", icon: FaShoppingCart },
-    { value: "389", label: "Orders", icon: FaTasks },
-    { value: "56", label: "Pending Tasks", icon: FaChartLine },
-    { value: "92%", label: "Conversion Rate", icon: FaEnvelope },
-    { value: "18", label: "New Messages", icon: FaCalendarAlt }, 
+  { value: "7,089", label: "New Leads", icon: FaUsers, grad: "linear-gradient(135deg,#6366f1,#8b5cf6)" },
+  { value: "1,245", label: "Active Users", icon: FaShoppingCart, grad: "linear-gradient(135deg,#0ea5e9,#38bdf8)" },
+  { value: "389", label: "Orders", icon: FaTasks, grad: "linear-gradient(135deg,#10b981,#34d399)" },
+  { value: "56", label: "Pending Tasks", icon: FaChartLine, grad: "linear-gradient(135deg,#f59e0b,#fbbf24)" },
+  { value: "92%", label: "Conversion Rate", icon: FaEnvelope, grad: "linear-gradient(135deg,#ef4444,#f87171)" },
+  { value: "18", label: "New Messages", icon: FaCalendarAlt, grad: "linear-gradient(135deg,#ec4899,#f9a8d4)" },
 ];
 
+const filters = ["Today", "Yesterday", "Weekly", "Monthly"];
+
 function Menu() {
-    return (
-        <div className="w-100">
-            <Navbar bg="danger" expand="lg" className="w-100 rounded mb-3 px-2">
-                <Container fluid className="px-0">
-                    
-                    <Navbar.Brand href="#">Today</Navbar.Brand>
-                    <Navbar.Brand href="#">yesterday</Navbar.Brand>
-                    <Navbar.Brand href="#">weekly</Navbar.Brand>
-                    <Navbar.Brand href="#">monthly</Navbar.Brand>
+  const [active, setActive] = useState("Today");
 
-                    <div className="d-flex align-items-center ms-2">
-                        <FaCalendarAlt size={14} className="me-1" />
-                        <Navbar.Brand  href="#" className="mb-0 p-0">
-                            selectdate
-                        </Navbar.Brand>
-                    
-                    </div>
-
-                    <Navbar.Toggle aria-controls="menu-navbar" />
-
-                    <Navbar.Collapse id="menu-navbar">
-                        <Nav className="ms-auto align-items-lg-center gap-lg-3">
-                            <NavDropdown title="Products" id="products-dropdown">
-                                <NavDropdown.Item href="#product1">Product 1</NavDropdown.Item>
-                                <NavDropdown.Item href="#product2">Product 2</NavDropdown.Item>
-                                <NavDropdown.Divider />
-                                <NavDropdown.Item href="#all-products">View All</NavDropdown.Item>
-                            </NavDropdown>
-
-                            <Nav.Link href="#contact">Contact</Nav.Link>
-                        </Nav>
-                    </Navbar.Collapse>
-                </Container>
-            </Navbar>
-
-            <Row xs={1} md={6} className="g-3">
-                {dashboardCards.map((card) => {
-                    const Icon = card.icon;
-                    return (
-                        <Col key={card.label}>
-                            <Card className="h-100 shadow-sm">
-                                <Card.Body className="d-flex flex-column justify-content-center text-center py-4">
-                                    <div className="d-flex align-items-center justify-content-center gap-2 fs-2 fw-bold">
-                                        <Icon />
-                                        <span>{card.value}</span>
-                                    </div>
-                                    <div className="text-muted fw-semibold">{card.label}</div>
-                                </Card.Body>
-                            </Card>
-                        </Col>
-                    );
-                })}
-            </Row>
+  return (
+    <div className="page-section">
+      <div className="page-header">
+        <div className="page-header-left">
+          <div className="page-icon-box" style={{ background: "linear-gradient(135deg,#6366f1,#8b5cf6)" }}>
+            <FaHome size={20} color="#fff" />
+          </div>
+          <div>
+            <h5 className="page-title">Dashboard</h5>
+            <p className="page-subtitle">Welcome back, Dhanamjeevi 👋</p>
+          </div>
         </div>
-    );
+
+        <div className="filter-bar">
+          {filters.map((f) => (
+            <button
+              key={f}
+              className={`filter-btn ${active === f ? "filter-btn--active" : ""}`}
+              onClick={() => setActive(f)}
+            >
+              {f}
+            </button>
+          ))}
+          <button className="filter-btn filter-btn--date">
+            <FaCalendarAlt size={13} className="me-1" /> Select Date
+          </button>
+        </div>
+      </div>
+
+      <Row className="g-3">
+        {dashboardCards.map((card) => {
+          const Icon = card.icon;
+          return (
+            <Col key={card.label} xs={6} md={4} lg={2}>
+              <div className="stat-card" style={{ background: card.grad }}>
+                <div className="stat-card-icon">
+                  <Icon size={22} />
+                </div>
+                <div className="stat-card-value">{card.value}</div>
+                <div className="stat-card-label">{card.label}</div>
+              </div>
+            </Col>
+          );
+        })}
+      </Row>
+    </div>
+  );
 }
 
 export default Menu;

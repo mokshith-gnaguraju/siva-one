@@ -25,8 +25,10 @@ const Sidebar = () => {
             key={path}
             onClick={( ) => navigate(path)}
             style={{
-              color: location.pathname === path ? "#111827" : "#111827",
+              color: location.pathname === path ? "#ffffff" : "#e0d0df",
               fontWeight: location.pathname === path ? "bold" : "normal",
+              backgroundColor: location.pathname === path ? "rgba(255,255,255,0.2)" : "transparent",
+              borderRadius: "8px",
               cursor: "pointer",
             }}
           >

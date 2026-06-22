@@ -1,12 +1,14 @@
-.app-shell {
-  min-height: 100vh;
-  background: hsl(220, 6%, 91%);
-}
+/* ── Shell Layout ── */
+* { box-sizing: border-box; }
+
+body { font-family: 'Inter', sans-serif; background: #f1f5f9; }
+
+.app-shell { min-height: 100vh; background: #f1f5f9; }
 
 .app-body {
   display: flex;
   align-items: stretch;
-  min-height: calc(100vh - 72px);
+  min-height: calc(100vh - 62px);
 }
 
 .app-main {
@@ -16,10 +18,89 @@
   overflow-x: hidden;
 }
 
-.app-body > :first-child {
-  flex: 0 0 250px;
+/* ── Sidebar ── */
+.app-body > :first-child { flex: 0 0 180px; }
+
+/* ── Page Section ── */
+.page-section { display: flex; flex-direction: column; gap: 20px; }
+
+/* ── Page Header ── */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
 
+.page-header-left { display: flex; align-items: center; gap: 14px; }
+
+.page-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.page-title { margin: 0; font-size: 18px; font-weight: 700; color: #1e293b; }
+.page-subtitle { margin: 0; font-size: 13px; color: #94a3b8; }
+
+/* ── Dashboard Filter Bar ── */
+.filter-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.filter-btn {
+  padding: 7px 16px;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  background: #fff;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover { border-color: #6366f1; color: #6366f1; }
+
+.filter-btn--active {
+  background: #6366f1;
+  border-color: #6366f1;
+  color: #fff;
+}
+
+.filter-btn--date {
+  display: flex;
+  align-items: center;
+  color: #6366f1;
+  border-color: #6366f1;
+}
+
+/* ── Dashboard Stat Cards ── */
+.stat-card {
+  border-radius: 16px;
+  padding: 20px 16px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+
+.stat-card-icon { opacity: 0.85; }
+.stat-card-value { font-size: 26px; font-weight: 800; line-height: 1; }
+.stat-card-label { font-size: 12px; opacity: 0.9; font-weight: 500; }
+
+/* ── Goals Charts ── */
 .goals-chart-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -28,123 +109,210 @@
 }
 
 .goals-chart-card {
-  background: #ffffff;
-  border: 2px solid #111827;
-  border-radius: 20px;
-  padding: 18px;
-  box-shadow: 6px 6px 0 #111827;
-  min-width: 0;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
 }
 
-.goals-chart-title {
-  margin: 0 0 14px;
-  font-size: 20px;
-  font-weight: 800;
-  color: #111827;
-}
+.goals-chart-title { margin: 0 0 14px; font-size: 16px; font-weight: 700; color: #1e293b; }
 
-.goals-chart-wrap {
+.goals-chart-wrap { position: relative; width: 100%; }
+.goals-chart-wrap--donut, .goals-chart-wrap--dot { height: 260px; }
+
+/* ── Users Page ── */
+.search-box {
   position: relative;
-  width: 100%;
+  width: 280px;
 }
 
-.goals-chart-wrap--donut,
-.goals-chart-wrap--dot {
-  height: 260px;
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  z-index: 1;
 }
 
-@media (max-width: 991.98px) {
-  .app-body {
-    flex-direction: column;
-  }
-
-  .app-body > :first-child {
-    flex: 0 0 auto;
-    width: 100%;
-  }
-
-  .app-main {
-    padding: 16px;
-  }
-
-  .goals-chart-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .goals-chart-card {
-    padding: 16px;
-  }
-
-  .goals-chart-wrap--donut,
-  .goals-chart-wrap--dot {
-    height: 220px;
-  }
+.search-input {
+  padding-left: 36px !important;
+  border-radius: 10px !important;
+  border: 1.5px solid #e2e8f0 !important;
+  font-size: 14px;
 }
 
+.search-input:focus {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.12) !important;
+}
 
+.table-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  overflow: hidden;
+}
 
+.styled-table thead tr {
+  background: linear-gradient(135deg,#6366f1,#8b5cf6);
+  color: #fff;
+}
 
+.styled-table thead th {
+  font-weight: 600;
+  font-size: 13px;
+  padding: 14px 16px;
+  border: none;
+  white-space: nowrap;
+}
+
+.styled-table tbody tr { transition: background 0.15s; }
+.styled-table tbody tr:hover { background: #f8faff; }
+
+.styled-table tbody td {
+  padding: 12px 16px;
+  font-size: 14px;
+  vertical-align: middle;
+  border-color: #f1f5f9;
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.status-badge {
+  background: linear-gradient(135deg,#10b981,#34d399) !important;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ── Reports Page ── */
+.report-card {
+  border-radius: 16px;
+  padding: 20px;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  transition: transform 0.2s;
+}
+
+.report-card:hover { transform: translateY(-3px); }
+.report-card-value { font-size: 24px; font-weight: 800; }
+.report-card-label { font-size: 13px; opacity: 0.9; margin-top: 2px; }
+
+.report-card-change {
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.report-card-change.up { color: #d1fae5; }
+.report-card-change.down { color: #fee2e2; }
+
+.chart-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+.chart-card-title { font-size: 15px; font-weight: 700; color: #1e293b; margin-bottom: 16px; }
+
+/* ── Settings Page ── */
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.settings-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+.settings-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid #f1f5f9;
+}
+
+.settings-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.settings-divider { border-color: #f1f5f9; margin: 8px 0; }
+
+.save-btn {
+  background: linear-gradient(135deg,#6366f1,#8b5cf6) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 10px 32px !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  transition: opacity 0.2s !important;
+}
+
+.save-btn:hover { opacity: 0.88; }
+
+/* ── Profile & Auth Pages ── */
+.page-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 130px);
+  padding: 24px;
+}
+
+/* ── Events / Register ── */
 .register-card {
   width: 450px;
   margin: 50px auto;
-  border-radius: 30px;
+  border-radius: 20px;
 }
 
-.register-card h1 {
-  font-size: 28px;
-  color: #4e7397;
-  font-weight: bold;
-}
+.register-card h1 { font-size: 26px; color: #4e7397; font-weight: bold; }
+.register-card .form-control { border-radius: 8px; padding: 10px; }
+.register-card .form-control:focus { box-shadow: 0 0 8px rgba(25,135,84,0.4); border-color: #198754; }
+.register-card button { border-radius: 14px; font-size: 16px; padding: 10px; }
 
-.register-card .form-control {
-  border-radius: 8px;
-  padding: 10px;
-}
+/* ── Social icons ── */
+.social-icons { display: flex; gap: 20px; justify-content: center; margin-top: 40px; }
+.icon { font-size: 35px; cursor: pointer; transition: transform 0.3s ease; }
+.icon:hover { transform: scale(1.2); }
+.facebook { color: #1877f2; }
+.google { color: #db4437; }
+.instagram { color: #e4405f; }
+.twitter { color: #1da1f2; }
 
-.register-card .form-control:focus {
-  box-shadow: 0 0 8px rgba(25, 135, 84, 0.4);
-  border-color: #198754;
-}
-
-.register-card button {
-  border-radius: 18px;
-  font-size: 18px;
-  padding: 10px;
-}
-
-
-
-
-.social-icons {
-  border-radius:'20px';
-  display: flex;
-  gap: 20px;
-  justify-content: center;
-  margin-top: 40px;
-}
-
-.icon {
-  font-size: 35px;
-  cursor: pointer;
-  transition: transform 0.3s ease;
-}
-
-.icon:hover {
-  transform: scale(1.2);
-}
-
-.facebook {
-  color: #1877f2;
-}
-
-.google {
-  color: #db4437;
-}
-
-.instagram {
-  color: #e4405f;
-}
-
-.twitter {
-  color: #1da1f2;
+/* ── Responsive ── */
+@media (max-width: 991.98px) {
+  .app-body { flex-direction: column; }
+  .app-body > :first-child { flex: 0 0 auto; width: 100%; }
+  .app-main { padding: 16px; }
+  .goals-chart-grid, .settings-grid { grid-template-columns: 1fr; }
+  .goals-chart-wrap--donut, .goals-chart-wrap--dot { height: 220px; }
+  .search-box { width: 100%; }
+  .page-header { flex-direction: column; align-items: flex-start; }
 }

@@ -6,29 +6,48 @@ import Newnavbar from "./Components/Newnavbar";
 import Sidebar from "./Components/Side";
 import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 import Fetch from "./Components/Fetch";
-function App() {
- 
+import Profile from "./Components/Profile";
+import Settings from "./Components/Settings";
+import Logout from "./Components/Logout";
+import Users from "./Components/Users";
+import Reports from "./Components/Reports";
+
+function Shell() {
   return (
     <div className="app-shell">
       <Newnavbar />
-      <div className="app-body"> 
+      <div className="app-body">
         <Sidebar />
         <main className="app-main">
-          <Menu />
-          <Goals />
+          <Outlet />
         </main>
-      <Outlet/>
       </div>
-  <Fetch/>
-    
     </div>
   );
 }
+
+function App() {
+  return (
+    <>
+      <Menu />
+      <Goals />
+      <Fetch />
+    </>
+  );
+}
+
 function Apps() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<App />} />
+        <Route element={<Shell />}>
+          <Route path="/" element={<App />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="/logout" element={<Logout />} />
+          <Route path="/users" element={<Users />} />
+          <Route path="/reports" element={<Reports />} />
+        </Route>
         <Route path="/events" element={<Events />} />
       </Routes>
     </BrowserRouter>

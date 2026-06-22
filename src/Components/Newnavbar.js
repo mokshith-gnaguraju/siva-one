@@ -1,9 +1,8 @@
 import React from "react";
 import { Navbar, Nav, Container, Button, Dropdown } from "react-bootstrap";
-import { FaSearch } from "react-icons/fa";
+import { FaSearch, FaUserCircle } from "react-icons/fa";
 import { GiThreeLeaves } from "react-icons/gi";
-import { IoSearchCircle } from "react-icons/io5";
-import { BrowserRouter, Route, Routes, useNavigate,navigate} from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 
 const Newnavbar = () => {
@@ -84,14 +83,14 @@ const Newnavbar = () => {
 
               <Dropdown align="end">
                 <Dropdown.Toggle variant="primary" id="dropdown-basic" className="d-flex align-items-center gap-2">
-                  <IoSearchCircle size={20} />
+                  <FaUserCircle size={20} />
                   panzopro
                 </Dropdown.Toggle>
 
                 <Dropdown.Menu>
-                  <Dropdown.Item href="#/action-1">Profile</Dropdown.Item>
-                  <Dropdown.Item href="#/action-2">Settings</Dropdown.Item>
-                  <Dropdown.Item href="#/action-3">Logout</Dropdown.Item>
+                  <Dropdown.Item onClick={() => navigate("/profile")}>Profile</Dropdown.Item>
+                  <Dropdown.Item onClick={() => navigate("/settings")}>Settings</Dropdown.Item>
+                  <Dropdown.Item onClick={() => navigate("/logout")}>Logout</Dropdown.Item>
                 </Dropdown.Menu>
               </Dropdown>
             </Nav>
