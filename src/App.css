@@ -316,3 +316,43 @@ body { font-family: 'Inter', sans-serif; background: #f1f5f9; }
   .search-box { width: 100%; }
   .page-header { flex-direction: column; align-items: flex-start; }
 }
+
+.plan-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.status-badge-inactive {
+  background: linear-gradient(135deg,#94a3b8,#cbd5e1) !important;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.add-btn {
+  background: linear-gradient(135deg,#6366f1,#8b5cf6) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 8px 20px !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  white-space: nowrap;
+}
+
+.add-btn:hover { opacity: 0.88; }
+
+.edit-icon-btn {
+  background: linear-gradient(135deg,#6366f1,#8b5cf6);
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.edit-icon-btn:hover { opacity: 0.85; transform: scale(1.08); }

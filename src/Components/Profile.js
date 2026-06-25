@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Card, Button, Form } from "react-bootstrap";
 import { FaUserCircle } from "react-icons/fa";
+import { toast } from "react-toastify";
 
 const Profile = () => {
   const [form, setForm] = useState({ name: "Dhanamjeevi", email: "dhanamjeevi@example.com", phone: "" });
@@ -20,6 +21,7 @@ const Profile = () => {
     if (Object.keys(e).length) { setErrors(e); setSaved(false); return; }
     setErrors({});
     setSaved(true);
+    toast.success("Profile saved successfully!");
   };
 
   return (

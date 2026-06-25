@@ -1,6 +1,6 @@
 import React from "react";
 import { Nav } from "react-bootstrap";
-import { House, Person, Gear, BarChart } from "react-bootstrap-icons";
+import { House, Person, Gear, BarChart, PeopleFill } from "react-bootstrap-icons";
 import { useNavigate, useLocation } from "react-router-dom";
  
 const Sidebar = () => {
@@ -14,10 +14,11 @@ const Sidebar = () => {
     { path: "/users", icon: Person, label: "Users" },
     { path: "/reports", icon: BarChart, label: "Reports" },
     { path: "/settings", icon: Gear, label: "Settings" },
+    { path: "/customer", icon: PeopleFill, label: "Customer" },
   ];
 
   return (
-    <div className="p-3" style={{ width: "100px", minHeight: "100vh", backgroundColor: "#ad4f97" }}>
+    <div className="p-3" style={{ width: "100px", minHeight: "100vh", backgroundColor: "grey" }}>
       <h3 className="mb-5" style={{ color: "#111827" }}>My App</h3>
       <Nav className="flex-column">
         {links.map(({ path, icon: Icon, label }) => (

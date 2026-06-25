@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Form, Button } from "react-bootstrap";
 import { FaCog } from "react-icons/fa";
+import { toast } from "react-toastify";
 
 const Settings = () => {
   const [form, setForm] = useState({ notifications: true, darkMode: false, language: "", timezone: "" });
@@ -19,6 +20,7 @@ const Settings = () => {
     if (Object.keys(e).length) { setErrors(e); setSaved(false); return; }
     setErrors({});
     setSaved(true);
+    toast.success("Settings saved successfully!");
   };
 
   return (

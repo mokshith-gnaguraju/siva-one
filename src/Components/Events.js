@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Button, Card } from 'react-bootstrap';
 import { FaEye, FaEyeSlash, FaFacebook, FaGoogle, FaInstagram, FaTwitter } from 'react-icons/fa';
-import Toastify from "toastify";
-import 'toastify/dist/toastify.css';
+import { toast } from 'react-toastify';
 
 const Events = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -33,8 +32,7 @@ const Events = () => {
     const errors = validateReg();
     if (Object.keys(errors).length) { setRegErrors(errors); return; }
     setRegErrors({});
-    Toastify.setOption('position', 'top-right');
-    Toastify.success('Registration Successful', 'You have been registered successfully');
+    toast.success("Registration successful!");
     setRegForm({ firstName: '', fullName: '', contact: '', dob: '', terms: false, remember: false });
   };
 
@@ -42,7 +40,7 @@ const Events = () => {
     const errors = validateLogin();
     if (Object.keys(errors).length) { setLoginErrors(errors); return; }
     setLoginErrors({});
-    alert('Logged in successfully!');
+    toast.success("Logged in successfully!");
     setLoginForm({ username: '', password: '', remember: false });
   };
 
